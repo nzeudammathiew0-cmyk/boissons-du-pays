@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noblesse Voyage - Agence de Réservation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec boutons de contact et déconnexion -->
+    <header id="appHeader" class="app-header" style="display: none;">
+        <div class="header-content">
+            <div class="header-logo">
+                <h3>NOBLESSE VOYAGE</h3>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Boutons de contact dans le header -->
+                <div class="contact-buttons-header">
+                    <button class="contact-btn whatsapp" onclick="openContact('whatsapp')" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </button>
+                    <button class="contact-btn phone" onclick="openContact('phone')" title="Téléphone">
+                        <i class="fas fa-phone"></i>
+                        <span>Appeler</span>
+                    </button>
+                    <button class="contact-btn email" onclick="openContact('email')" title="Email">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </button>
+                </div>
+                
+                <!-- Bouton de déconnexion -->
+                <button id="logoutButton" class="logout-button" onclick="handleLogout()" title="Se déconnecter">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Authentication Page -->
+    <div id="authPage" class="page active">
+        <div class="auth-background">
+            <div class="auth-orbs">
+                <div class="orb orb-1"></div>
+                <div class="orb orb-2"></div>
+                <div class="orb orb-3"></div>
+            </div>
+        </div>
+        
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1>NOBLESSE VOYAGE</h1>
+                    <p>L'excellence du transport premium</p>
+                </div>
+
+                <div class="auth-form-container">
+                    <h2 id="authTitle">Inscription</h2>
+                    
+                    <div id="errorMessage" class="message error" style="display: none;"></div>
+                    <div id="successMessage" class="message success" style="display: none;"></div>
+
+                    <form id="authForm" novalidate>
+                        <div id="nameField" class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="name" name="name" placeholder="Nom complet" required autocomplete="name">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" placeholder="Adresse email" required autocomplete="email">
+                            </div>
+                        </div>
+
+                        <div id="phoneField" class="form-group">
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone input-icon"></i>
+                                <input type="tel" id="phone" name="phone" placeholder="Numéro de téléphone" required autocomplete="tel">
+                            </div>
+                        </div>
+
+                        <div id="passwordField" class="form-group" style="display: none;">
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" name="password" placeholder="Mot de passe" autocomplete="current-password">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="authSubmitBtn" class="auth-btn">
+                            <span>S'inscrire</span>
+                        </button>
+                    </form>
+
+                    <p class="auth-toggle">
+                        <span id="authToggleText">Déjà un compte ?</span>
+                        <button type="button" id="authToggleBtn">Se connecter</button>
+                    </p>
+                    
+                    <!-- Debug info -->
+                    <div class="debug-info">
+                        <strong>Test:</strong> Utilisateur test disponible<br>
+                        Email: test@test.com | Mot de passe: n'importe quoi
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Page -->
+    <div id="welcomePage" class="page">
+        <div class="welcome-container">
+            <div class="curtain curtain-left"></div>
+            <div class="curtain curtain-right"></div>
+            
+            <div class="welcome-content">
+                <div class="welcome-logo">
+                    <h1>NOBLESSE VOYAGE</h1>
+                    <div class="logo-decoration"></div>
+                </div>
+                
+                <div class="welcome-message">
+                    <h2>Bienvenue <span id="welcomeUserName">Voyageur</span> !</h2>
+                    <p>Nous sommes ravis de vous accueillir dans l'univers du voyage de luxe.</p>
+                    <p>Préparez-vous à vivre une expérience de transport exceptionnelle.</p>
+                </div>
+
+                <button id="welcomeContinueBtn" class="continue-btn">
+                    <span>Continuer</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agency Page -->
+    <div id="agencyPage" class="page">
+        <div class="agency-container">
+            <div class="agency-header">
+                <h1>NOBLESSE VOYAGE</h1>
+                <p>Excellence en Transport - Depuis 2010</p>
+            </div>
+
+            <div class="agency-content">
+                <div class="agency-description">
+                    <h2>Votre Partenaire de Voyage de Confiance</h2>
+                    <p>Depuis plus d'une décennie, Noblesse Voyage s'impose comme la référence en matière de transport de passagers au Cameroun notamment dans la vie de l'ouest. Nous offrons des services de qualité supérieure avec un engagement constant vers l'excellence.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Sécurité Maximale</h3>
+                            <p>Véhicules régulièrement entretenus et conducteurs expérimentés</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h3>Ponctualité</h3>
+                            <p>Respect scrupuleux des horaires de départ et d'arrivée</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <h3>Confort Premium</h3>
+                            <p>Sièges ergonomiques et climatisation pour votre bien-être</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-headset"></i>
+                            <h3>Service Client 24/7</h3>
+                            <p>Support disponible à tout moment pour vos besoins</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="packages-section">
+                    <h2>Choisissez votre Pack de Voyage</h2>
+                    <div class="packages-grid">
+                        <div class="package classic" onclick="selectPackage('classic')">
+                            <div class="package-header">
+                                <h3>Pack Classique</h3>
+                                <div class="price"> 7,000 FCFA</div>
+                            </div>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Sièges confortables</li>
+                                <li><i class="fas fa-check"></i> Climatisation</li>
+                                <li><i class="fas fa-check"></i> WiFi gratuit</li>
+                                <li><i class="fas fa-check"></i> Collation incluse</li>
+                                <li><i class="fas fa-check"></i> Assurance voyage</li>
+                            </ul>
+                            <button class="package-btn" onclick="event.stopPropagation(); selectPackage('classic')">
+                                <i class="fas fa-bus"></i>
+                                Choisir ce pack
+                            </button>
+                        </div>
+
+                        <div class="package vip" onclick="selectPackage('prestige')">
+                            <div class="package-badge">RECOMMANDÉ</div>
+                            <div class="package-header">
+                                <h3>Pack VIP</h3>
+                                <div class="price">10,000 FCFA</div>
+                            </div>
+                            <ul class="package-features">
+                                <li><i class="fas fa-check"></i> Sièges VIP inclinables</li>
+                                <li><i class="fas fa-check"></i> Écran individuel</li>
+                                <li><i class="fas fa-check"></i> Repas premium</li>
+                                <li><i class="fas fa-check"></i> WiFi haut débit</li>
+                                <li><i class="fas fa-check"></i> Service personnalisé</li>
+                                <li><i class="fas fa-check"></i> Espace jambes étendu</li>
+                            </ul>
+                            <button class="package-btn" onclick="event.stopPropagation(); selectPackage('prestige')">
+                                <i class="fas fa-crown"></i>
+                                Choisir ce pack
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bus Listing Page -->
+    <div id="busListingPage" class="page">
+        <div class="bus-listing-container">
+            <div class="page-header">
+                <button id="busListingBackBtn" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <h1 id="packageTitle">Bus Disponibles</h1>
+            </div>
+
+            <div class="route-info">
+                <div class="route-details">
+                    <h2>DOUALA → BANGANGTÉ</h2>
+                    <p>Distance: 285 km • Durée: 4h 30min</p>
+                </div>
+            </div>
+
+            <div id="busGrid" class="bus-grid">
+                <!-- Les bus seront générés dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Page -->
+    <div id="paymentPage" class="page">
+        <div class="payment-container">
+            <div class="page-header">
+                <button id="paymentBackBtn" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+                <h1>Finaliser la Réservation</h1>
+            </div>
+
+            <div class="payment-content">
+                <div class="booking-summary">
+                    <h2>Récapitulatif de votre réservation</h2>
+                    <div id="bookingSummary" class="summary-details">
+                        <!-- Détails de la réservation -->
+                    </div>
+                </div>
+
+                <div class="payment-form">
+                    <h2>Informations de paiement</h2>
+                    <form id="paymentForm" novalidate>
+                        <div class="form-group">
+                            <label for="cardNumber">
+                                <i class="fas fa-credit-card"></i>
+                                Numéro de carte
+                            </label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">
+                                    <i class="fas fa-calendar"></i>
+                                    Date d'expiration
+                                </label>
+                                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/AA" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">
+                                    <i class="fas fa-lock"></i>
+                                    CVV
+                                </label>
+                                <input type="text" id="cvv" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardName">
+                                <i class="fas fa-user"></i>
+                                Nom sur la carte
+                            </label>
+                            <input type="text" id="cardName" name="cardName" required>
+                        </div>
+
+                        <button type="submit" class="payment-btn">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Procéder au paiement</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Page -->
+    <div id="ticketPage" class="page">
+        <div class="ticket-container">
+            <div class="ticket-header">
+                <h1><i class="fas fa-check-circle"></i> Réservation Confirmée</h1>
+                <p>Votre ticket a été généré avec succès</p>
+            </div>
+
+            <div class="ticket" id="ticketContent">
+                <!-- Le ticket sera généré dynamiquement -->
+            </div>
+
+            <div class="ticket-actions">
+                <button id="downloadTicketBtn" class="action-btn download">
+                    <i class="fas fa-download"></i>
+                    <span>Télécharger le ticket</span>
+                </button>
+                <button id="newBookingBtn" class="action-btn new-booking">
+                    <i class="fas fa-plus"></i>
+                    <span>Nouvelle réservation</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
